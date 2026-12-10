@@ -1,0 +1,395 @@
+{
+  "domain": "the-grounds-aldar.com",
+  "theme": {
+    "preset": "garden"
+  },
+  "project": {
+    "name": "The Grounds",
+    "by": "Aldar",
+    "developer": "Aldar",
+    "partner": "Dubai Holding",
+    "location": "Dubai Silicon Oasis",
+    "status": "Dubai Silicon Oasis · Launch by appointment"
+  },
+  "company": {
+    "name": "",
+    "orn": "",
+    "permit": "",
+    "permit_qr": ""
+  },
+  "leads": {
+    "email": "",
+    "webhook": ""
+  },
+  "analytics": {
+    "gtm_id": "",
+    "ga4_id": "",
+    "google_ads_id": "",
+    "google_ads_label": "",
+    "meta_pixel_id": "",
+    "google_verification": "xXk2k-rwdE4-H76pFL9SJiLEOtS29VU0IopCoS7P4X8",
+    "consent_banner": true
+  },
+  "seo": {
+    "title": "The Grounds by Aldar | Townhouses & Villas from AED 2.65M",
+    "description": "The Grounds by Aldar in Dubai Silicon Oasis: 3 and 4 bedroom townhouses and villas from AED 2.65M, 60/40 plan with 5% down. Register for floor plans and availability."
+  },
+  "cta": "Get prices & floor plans",
+  "images_illustrative": true,
+  "hero": {
+    "image": "img/hero-1200.webp",
+    "alt": "Couple walking a landscaped garden path, The Grounds by Aldar",
+    "position": "50% 40%",
+    "eyebrow": "Dubai’s first vitality community",
+    "subtitle": "Townhouses and villas on the green in Dubai Silicon Oasis, by Aldar with Dubai Holding.",
+    "chips": [
+      "3 & 4 bedrooms",
+      "From AED 2.65M",
+      "5% down · 60/40"
+    ]
+  },
+  "form": {
+    "title": "Register your interest",
+    "note": "Prices, floor plans and availability for the home type you choose.",
+    "button": "Get prices & floor plans",
+    "options_label": "Home type",
+    "options": [
+      "3-Bedroom Townhouse",
+      "4-Bedroom Townhouse",
+      "4-Bedroom Twin Villa",
+      "3-Bedroom Standalone Villa",
+      "4-Bedroom Standalone Villa"
+    ]
+  },
+  "facts": [
+    {
+      "label": "Starting price",
+      "value": "AED 2.65M"
+    },
+    {
+      "label": "Payment plan",
+      "value": "60/40"
+    },
+    {
+      "label": "Expected handover",
+      "value": "2030"
+    },
+    {
+      "label": "Phase 1",
+      "value": "1,081 homes"
+    }
+  ],
+  "facts_note": "Phase 1 launch figures, reviewed 8 December 2026, to be confirmed on the developer’s price list.",
+  "about": {
+    "title": "A neighbourhood built around the green",
+    "text": [
+      "The Grounds is a new community in Dubai Silicon Oasis, developed by Aldar with Dubai Holding. It is presented as Dubai’s first vitality community, set within a masterplan of about 4 million sq m.",
+      "The first phase brings 1,081 townhouses, twin villas and standalone villas with three and four bedrooms."
+    ],
+    "image": "img/villa4-1000.webp",
+    "alt": "Double-height living space looking onto the gardens",
+    "position": "50% 50%",
+    "table": [
+      [
+        "Developer",
+        "Aldar with Dubai Holding"
+      ],
+      [
+        "Location",
+        "Dubai Silicon Oasis"
+      ],
+      [
+        "Homes",
+        "Townhouses, twin villas, standalone villas"
+      ],
+      [
+        "Bedrooms",
+        "3 and 4"
+      ],
+      [
+        "Expected handover",
+        "2030"
+      ],
+      [
+        "Sales status",
+        "Off-plan"
+      ]
+    ]
+  },
+  "highlights": [
+    "Parkland running through the neighbourhood",
+    "Hospital and two schools planned in the masterplan",
+    "More than 60 retail and dining outlets planned"
+  ],
+  "gallery": [
+    {
+      "image": "img/garden-1600.webp",
+      "caption": "Clubhouse by the water",
+      "position": "42% 50%",
+      "alt": "Clubhouse beside a landscaped stream at The Grounds"
+    },
+    {
+      "image": "img/th3-1000.webp",
+      "caption": "Kitchen and dining by the garden",
+      "alt": "Kitchen and dining room opening to a garden"
+    },
+    {
+      "image": "img/twin-1000.webp",
+      "caption": "Open living and dining",
+      "alt": "Open living and dining room"
+    },
+    {
+      "image": "img/villa3-1000.webp",
+      "caption": "Lounge facing the gardens",
+      "position": "30% 50%",
+      "alt": "Lounge with floor-to-ceiling windows facing the gardens"
+    },
+    {
+      "image": "img/villa4-1000.webp",
+      "caption": "Double-height living",
+      "alt": "Double-height living space with a library wall"
+    },
+    {
+      "image": "img/hero-1600.webp",
+      "caption": "Garden paths",
+      "alt": "Garden paths seen from above"
+    },
+    {
+      "image": "img/th4-1000.webp",
+      "caption": "Family dining",
+      "alt": "Dining table and kitchen with large windows"
+    }
+  ],
+  "residences": {
+    "title": "Five ways to live",
+    "intro": "Pick a home and ask for its layout, price and availability.",
+    "note": "Built-up areas are averages. Prices are published starting or average figures, reviewed 8 December 2026.",
+    "items": [
+      {
+        "name": "3-Bedroom Townhouse",
+        "price": "From AED 2.65M",
+        "size": "2,121 sq ft",
+        "plot": "1,615 sq ft",
+        "units": "634",
+        "image": "img/th3-600.webp"
+      },
+      {
+        "name": "4-Bedroom Townhouse",
+        "price": "From AED 3.40M",
+        "size": "2,642 sq ft",
+        "plot": "2,368 sq ft",
+        "units": "312",
+        "image": "img/th4-600.webp"
+      },
+      {
+        "name": "4-Bedroom Twin Villa",
+        "price": "From AED 4.50M",
+        "size": "3,232 sq ft",
+        "plot": "2,971 sq ft",
+        "units": "96",
+        "image": "img/twin-600.webp"
+      },
+      {
+        "name": "3-Bedroom Standalone Villa",
+        "price": "Average AED 4.20M",
+        "size": "3,039 sq ft",
+        "plot": "3,466 sq ft",
+        "units": "18",
+        "image": "img/villa3-600.webp"
+      },
+      {
+        "name": "4-Bedroom Standalone Villa",
+        "price": "Average AED 5.00M",
+        "size": "3,553 sq ft",
+        "plot": "3,961 sq ft",
+        "units": "21",
+        "image": "img/villa4-600.webp"
+      }
+    ]
+  },
+  "payment": {
+    "title": "60/40, with 5% down",
+    "steps": [
+      {
+        "percent": "5%",
+        "label": "Down payment",
+        "note": "AED 132,500 on a AED 2.65M townhouse"
+      },
+      {
+        "percent": "55%",
+        "label": "During construction",
+        "note": "Together with the down payment: 60%"
+      },
+      {
+        "percent": "40%",
+        "label": "On handover",
+        "note": "As set out in the sale agreement"
+      }
+    ],
+    "note": "Instalment dates and booking terms are set in the sale and purchase agreement."
+  },
+  "amenities": {
+    "title": "Life within the community",
+    "image": "img/garden-1600.webp",
+    "alt": "Clubhouse beside a landscaped stream at The Grounds",
+    "items": [
+      {
+        "name": "Walking trails",
+        "text": "About 18 km, including night trails."
+      },
+      {
+        "name": "Cycle tracks",
+        "text": "About 12 km through the community."
+      },
+      {
+        "name": "Two clubhouses",
+        "text": "Pools, gym and recovery spaces.",
+        "icon": "waves"
+      },
+      {
+        "name": "Parks and gardens",
+        "text": "A central green park, neighbourhood parks and moon gardens."
+      },
+      {
+        "name": "Sports courts",
+        "text": "Basketball, pickleball, skating and climbing."
+      },
+      {
+        "name": "Nature play",
+        "text": "Sensory gardens, a dry wadi and an outdoor nature lab.",
+        "icon": "baby"
+      },
+      {
+        "name": "Schools",
+        "text": "Two schools planned within the community."
+      },
+      {
+        "name": "Healthcare",
+        "text": "A hospital of about 10,000 sq m planned."
+      },
+      {
+        "name": "Shops and dining",
+        "text": "More than 60 shops, cafés and restaurants."
+      },
+      {
+        "name": "Workspaces",
+        "text": "About 71,000 sq m of offices."
+      }
+    ],
+    "note": "As presented at the Phase 1 launch. Facilities are planned, open in stages and are subject to the developer’s final masterplan."
+  },
+  "location": {
+    "title": "Dubai Silicon Oasis",
+    "text": "Next to Dubai Silicon Oasis and Dubai International Academic City, with access to the E311 and E66 roads. Drive times are approximate; the exact plot is confirmed at launch.",
+    "points": [
+      {
+        "name": "Dubai Silicon Oasis",
+        "time": "5 min"
+      },
+      {
+        "name": "Academic City",
+        "time": "5 min"
+      },
+      {
+        "name": "Business Bay, Dubai Mall",
+        "time": "20 min"
+      },
+      {
+        "name": "Downtown, DXB Airport",
+        "time": "25 min",
+        "icon": "plane"
+      },
+      {
+        "name": "Metro Blue Line",
+        "time": "Due 2029"
+      }
+    ],
+    "map_query": "Dubai Silicon Oasis, Dubai",
+    "zoom": 12
+  },
+  "developer": {
+    "title": "Aldar with Dubai Holding",
+    "text": [
+      "Aldar is the Abu Dhabi-listed developer behind The Grounds, working in partnership with Dubai Holding.",
+      "The same partnership launched Haven, Athlon and The Wilds in Dubai."
+    ]
+  },
+  "why": {
+    "title": "Good to know before you buy",
+    "items": [
+      {
+        "title": "Register early",
+        "text": "Launch homes are allocated quickly. Registered buyers get the details as they are released."
+      },
+      {
+        "title": "Escrow protection",
+        "text": "In Dubai, off-plan payments go into a regulated escrow account for the project."
+      },
+      {
+        "title": "Golden Visa",
+        "text": "Property of AED 2 million or more can qualify for a UAE Golden Visa, subject to government conditions."
+      },
+      {
+        "title": "Costs to plan for",
+        "text": "No annual property tax. Budget for the 4% Dubai Land Department fee and yearly service charges."
+      }
+    ]
+  },
+  "faq": [
+    {
+      "q": "What is The Grounds by Aldar?",
+      "a": "A new community in Dubai Silicon Oasis by Aldar and Dubai Holding, presented as Dubai’s first vitality community. The first phase has 1,081 townhouses and villas."
+    },
+    {
+      "q": "Where is The Grounds located?",
+      "a": "In Dubai Silicon Oasis, east Dubai. The exact plot inside the district is released at launch."
+    },
+    {
+      "q": "What is the starting price?",
+      "a": "The published starting price is AED 2.65 million for a three-bedroom townhouse. Confirm the current price of a specific home before booking."
+    },
+    {
+      "q": "How much are the larger homes?",
+      "a": "Four-bedroom townhouses start from AED 3.4 million and twin villas from AED 4.5 million. Standalone villas average AED 4.2 million (3 bedrooms) and AED 5 million (4 bedrooms)."
+    },
+    {
+      "q": "What is the payment plan?",
+      "a": "60/40 with 5% down: 5% to secure the home, 55% during construction and 40% on handover. Dates are set in the sale agreement."
+    },
+    {
+      "q": "When is handover?",
+      "a": "Handover is expected in 2030. The binding date is the one in your sale and purchase agreement."
+    },
+    {
+      "q": "What other costs should I plan for?",
+      "a": "The 4% Dubai Land Department fee plus registration and admin fees. Service charges were estimated at about AED 6 per sq ft a year."
+    },
+    {
+      "q": "Can international buyers purchase?",
+      "a": "Yes. International buyers can enquire through the form and are guided through the purchase steps."
+    }
+  ],
+  "final": {
+    "title": "Choose a home. We send the details.",
+    "text": "Tell us which townhouse or villa interests you. You receive the latest price, layout and launch timing for that type."
+  },
+  "gallery_title": "See The Grounds",
+  "gallery_note": "Artist’s impressions. The final design may differ. Tap a picture to enlarge it.",
+  "bands": {
+    "payment": {
+      "image": "img/villa3-1000.webp",
+      "position": "30% 50%",
+      "title": "Mornings that open onto the green",
+      "text": "Choose a home type and ask for its layout and price.",
+      "cta": "Get floor plans",
+      "interest": "Floor plans"
+    },
+    "location": {
+      "image": "img/hero-1600.webp",
+      "title": "Find your place on the masterplan",
+      "text": "Ask for the exact plot, the masterplan and the homes still available.",
+      "cta": "Get the location",
+      "interest": "Location"
+    }
+  }
+}

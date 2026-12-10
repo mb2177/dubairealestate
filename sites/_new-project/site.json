@@ -1,0 +1,170 @@
+{
+  "domain": "example-project.com",
+  "theme": {
+    "preset": "stone"
+  },
+  "project": {
+    "name": "Project Name",
+    "by": "Developer",
+    "developer": "Developer",
+    "partner": "",
+    "location": "District, Dubai",
+    "status": "District · Coming soon"
+  },
+  "company": {
+    "name": "",
+    "orn": "",
+    "permit": "",
+    "permit_qr": ""
+  },
+  "leads": {
+    "email": "",
+    "webhook": ""
+  },
+  "analytics": {
+    "gtm_id": "",
+    "ga4_id": "",
+    "google_ads_id": "",
+    "google_ads_label": "",
+    "meta_pixel_id": "",
+    "google_verification": "",
+    "consent_banner": true
+  },
+  "seo": {
+    "title": "",
+    "description": ""
+  },
+  "cta": "Get prices & floor plans",
+  "images_illustrative": true,
+  "hero": {
+    "image": "img/hero.webp",
+    "alt": "",
+    "position": "50% 50%",
+    "eyebrow": "District, Dubai",
+    "subtitle": "One sentence about the project.",
+    "chips": [
+      "Coming soon",
+      "Off-plan"
+    ]
+  },
+  "form": {
+    "title": "Register your interest",
+    "note": "Prices, floor plans and the payment plan, sent as they are released.",
+    "button": "Get prices & floor plans",
+    "options_label": "Home you are looking for",
+    "options": [
+      "1 bedroom",
+      "2 bedrooms",
+      "3 bedrooms",
+      "4 bedrooms or more"
+    ]
+  },
+  "facts": [
+    {
+      "label": "Location",
+      "value": "District"
+    },
+    {
+      "label": "Developer",
+      "value": "Developer"
+    }
+  ],
+  "facts_note": "",
+  "about": {
+    "title": "About the project",
+    "text": [
+      "Two or three sentences."
+    ],
+    "image": "img/about.webp",
+    "alt": "",
+    "table": [
+      [
+        "Developer",
+        "Developer"
+      ],
+      [
+        "Location",
+        "District, Dubai"
+      ]
+    ]
+  },
+  "highlights": [],
+  "residences": {
+    "title": "Prices and floor plans",
+    "intro": "Home types, sizes and prices are released at launch.",
+    "note": "",
+    "items": []
+  },
+  "payment": {
+    "title": "",
+    "steps": [],
+    "note": ""
+  },
+  "amenities": {
+    "title": "",
+    "image": "",
+    "items": [],
+    "note": ""
+  },
+  "gallery": [],
+  "location": {
+    "title": "District",
+    "text": "About the area.",
+    "points": [],
+    "map_query": "Dubai",
+    "zoom": 11
+  },
+  "developer": {
+    "title": "Developer",
+    "text": [
+      "About the developer."
+    ]
+  },
+  "why": {
+    "title": "Good to know before you buy",
+    "items": [
+      {
+        "title": "Register early",
+        "text": "Registered buyers get the details as they are released."
+      },
+      {
+        "title": "Escrow protection",
+        "text": "In Dubai, off-plan payments go into a regulated escrow account for the project."
+      },
+      {
+        "title": "Golden Visa",
+        "text": "Property of AED 2 million or more can qualify for a UAE Golden Visa, subject to government conditions."
+      },
+      {
+        "title": "Costs to plan for",
+        "text": "No annual property tax. Budget for the 4% Dubai Land Department fee and yearly service charges."
+      }
+    ]
+  },
+  "faq": [
+    {
+      "q": "What is the starting price?",
+      "a": "Prices have not been released yet. Register to receive them."
+    }
+  ],
+  "final": {
+    "title": "",
+    "text": ""
+  },
+  "bands": {
+    "payment": {
+      "image": "",
+      "title": "",
+      "text": "",
+      "cta": "Get floor plans",
+      "interest": "Floor plans"
+    },
+    "location": {
+      "image": "",
+      "title": "",
+      "text": "",
+      "cta": "Get the location",
+      "interest": "Location"
+    }
+  }
+}

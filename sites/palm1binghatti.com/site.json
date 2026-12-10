@@ -1,0 +1,220 @@
+{
+  "domain": "palm1binghatti.com",
+  "theme": {
+    "preset": "noir"
+  },
+  "project": {
+    "name": "Palm 01",
+    "by": "Binghatti",
+    "developer": "Binghatti",
+    "partner": "",
+    "location": "Palm Jumeirah, Dubai",
+    "status": "Palm Jumeirah · Coming soon"
+  },
+  "company": {
+    "name": "",
+    "orn": "",
+    "permit": "",
+    "permit_qr": ""
+  },
+  "leads": {
+    "email": "",
+    "webhook": ""
+  },
+  "analytics": {
+    "gtm_id": "",
+    "ga4_id": "",
+    "google_ads_id": "",
+    "google_ads_label": "",
+    "meta_pixel_id": "",
+    "google_verification": "N1uWVI28U413gNFWtXkwqgaNKFSEC-9XVlV8Q_gsTpM",
+    "consent_banner": true
+  },
+  "seo": {
+    "title": "Palm 01 by Binghatti, Palm Jumeirah | Register for Prices & Floor Plans",
+    "description": "Palm 01 by Binghatti on Palm Jumeirah, Dubai. Register to receive prices, floor plans and the payment plan as soon as they are released."
+  },
+  "cta": "Get prices & floor plans",
+  "images_illustrative": true,
+  "hero": {
+    "image": "img/overview-1200.webp",
+    "alt": "Aerial view of the Dubai coast with Palm Jumeirah in the distance",
+    "position": "50% 14%",
+    "eyebrow": "Palm Jumeirah, Dubai",
+    "subtitle": "A new residential and retail address on the Palm. Register to receive prices and floor plans as soon as they are released.",
+    "chips": [
+      "Coming soon",
+      "Homes and retail",
+      "Off-plan"
+    ],
+    "label": "Dubai coast, not the project"
+  },
+  "form": {
+    "title": "Register your interest",
+    "note": "Prices, floor plans and the payment plan, sent as they are released.",
+    "button": "Get prices & floor plans",
+    "options_label": "Home you are looking for",
+    "options": [
+      "1 bedroom",
+      "2 bedrooms",
+      "3 bedrooms",
+      "4 bedrooms or more"
+    ]
+  },
+  "facts": [
+    {
+      "label": "Address",
+      "value": "Palm Jumeirah"
+    },
+    {
+      "label": "Developer",
+      "value": "Binghatti"
+    },
+    {
+      "label": "Residential floors",
+      "value": "10"
+    },
+    {
+      "label": "Format",
+      "value": "Homes + retail"
+    }
+  ],
+  "facts_note": "Floor count as stated in Binghatti’s June 2025 offering circular. Final details are confirmed at launch.",
+  "about": {
+    "title": "A new Binghatti address on the Palm",
+    "text": [
+      "Palm 01 is a residential and retail project by Binghatti on Palm Jumeirah, Dubai’s best-known island address, with its beaches, hotels and waterfront dining.",
+      "Prices, floor plans and the payment plan are released at launch. Register once and receive them as they come out."
+    ],
+    "table": [
+      [
+        "Developer",
+        "Binghatti"
+      ],
+      [
+        "Location",
+        "Palm Jumeirah, Dubai"
+      ],
+      [
+        "Type",
+        "Residential and retail"
+      ],
+      [
+        "Residential floors",
+        "10"
+      ],
+      [
+        "Sales status",
+        "Off-plan, coming soon"
+      ]
+    ],
+    "image": "img/location-1200.webp",
+    "alt": "Burj Al Arab on the Dubai coast",
+    "position": "50% 40%",
+    "label": "Dubai coast, not the project"
+  },
+  "highlights": [
+    "Palm Jumeirah address",
+    "Residences with retail in the same project",
+    "Freehold area open to international buyers"
+  ],
+  "residences": {
+    "title": "Prices and floor plans",
+    "intro": "Home types, sizes and prices are released at launch. Tell us what you are looking for and receive the matching options.",
+    "items": []
+  },
+  "payment": {
+    "steps": []
+  },
+  "amenities": {
+    "items": []
+  },
+  "location": {
+    "title": "Palm Jumeirah",
+    "text": "The island off the Dubai coast, a short drive from Dubai Marina, with hotels, beach clubs and shopping along its trunk and crescent.",
+    "points": [
+      {
+        "name": "Nakheel Mall"
+      },
+      {
+        "name": "Palm West Beach"
+      },
+      {
+        "name": "Atlantis The Palm",
+        "icon": "building-2"
+      },
+      {
+        "name": "Dubai Marina"
+      }
+    ],
+    "map_query": "Palm Jumeirah, Dubai",
+    "zoom": 13
+  },
+  "developer": {
+    "title": "Binghatti",
+    "text": [
+      "Binghatti is a Dubai-based property developer with residential projects across the city. Palm 01 is its project on Palm Jumeirah."
+    ]
+  },
+  "why": {
+    "title": "Good to know before you buy",
+    "items": [
+      {
+        "title": "Register early",
+        "text": "Launch homes are allocated quickly. Registered buyers get the details as they are released."
+      },
+      {
+        "title": "Escrow protection",
+        "text": "In Dubai, off-plan payments go into a regulated escrow account for the project."
+      },
+      {
+        "title": "Golden Visa",
+        "text": "Property of AED 2 million or more can qualify for a UAE Golden Visa, subject to government conditions."
+      },
+      {
+        "title": "Costs to plan for",
+        "text": "No annual property tax. Budget for the 4% Dubai Land Department fee and yearly service charges."
+      }
+    ]
+  },
+  "faq": [
+    {
+      "q": "What is Palm 01 by Binghatti?",
+      "a": "A residential and retail project by Binghatti on Palm Jumeirah, Dubai."
+    },
+    {
+      "q": "What is the starting price?",
+      "a": "Prices have not been released yet. Register and receive the price list as soon as it is out."
+    },
+    {
+      "q": "Are floor plans available?",
+      "a": "Floor plans are released at launch. Register to receive them."
+    },
+    {
+      "q": "What is the payment plan?",
+      "a": "The payment plan is announced at launch."
+    },
+    {
+      "q": "When is handover?",
+      "a": "The handover date is confirmed in the sale and purchase agreement. Register and we share the developer’s current schedule."
+    },
+    {
+      "q": "Can international buyers purchase?",
+      "a": "Yes. Palm Jumeirah is a freehold area open to international buyers."
+    }
+  ],
+  "final": {
+    "title": "Be first to know about Palm 01",
+    "text": "Register once. Prices, floor plans and the launch date reach you as they are released."
+  },
+  "bands": {
+    "payment": {
+      "image": "img/hero-1600.webp",
+      "alt": "Dubai skyline at sunset",
+      "label": "Dubai, not the project",
+      "title": "Be on the list before prices come out",
+      "text": "Prices, floor plans and the payment plan reach registered buyers as they are released.",
+      "cta": "Get prices & floor plans"
+    }
+  }
+}

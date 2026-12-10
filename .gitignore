@@ -1,0 +1,8 @@
+dist/
+__pycache__/
+*.pyc
+# секреты и заявки живут только на сервере
+data/
+*.csv
+telegram.php
+local.json
