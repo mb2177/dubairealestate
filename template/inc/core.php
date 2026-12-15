@@ -171,6 +171,15 @@ function head_seo($s, $title, $desc, $path = '', $index = true, $alt = '') {
 /* "2,121 sq ft" -> 2121 ; "3-Bedroom Townhouse" -> 3 */
 function seo_number($text, $re) { return preg_match($re, (string)$text, $m) ? (int)str_replace(',', '', $m[1]) : 0; }
 
+/* Preload the first screen photo (LCP) with the same srcset the <img> will use. */
+function preload_hero($s) {
+    $path = g($s, 'hero.image');
+    if (!$path || !has_image($path)) return;
+    $set = array();
+    foreach (variants($path) as $w => $file) $set[] = '/' . $file . ' ' . $w . 'w';
+    echo '<link rel="preload" as="image" href="/' . e($path) . '"' . (count($set) > 1 ? ' imagesrcset="' . e(implode(', ', $set)) . '" imagesizes="100vw"' : '') . ' fetchpriority="high">' . "\n";
+}
+
 /* Image if the file exists, otherwise an original abstract drawing in the site's accent colour.
    Files named like img/photo-1000.webp get the other widths (photo-600.webp ...) offered to the browser automatically. */
 function media($path, $alt, $class = '', $eager = false, $label = '', $position = '', $sizes = '100vw') {
@@ -184,7 +193,7 @@ function media($path, $alt, $class = '', $eager = false, $label = '', $position 
         foreach (variants($path) as $w => $file) $set[] = '/' . $file . ' ' . $w . 'w';
         $srcset = count($set) > 1 ? ' srcset="' . e(implode(', ', $set)) . '" sizes="' . e($sizes) . '"' : '';
         $style = preg_match('/^[0-9]{1,3}% [0-9]{1,3}%$/', (string)$position) ? ' style="object-position:' . $position . '"' : '';
-        $out .= '<img src="/' . e($path) . '"' . $srcset . ' alt="' . e($alt) . '"' . $dims . $style . ($eager ? ' fetchpriority="high"' : ' loading="lazy"') . '>';
+        $out .= '<img src="/' . e($path) . '"' . $srcset . ' alt="' . e($alt) . '"' . $dims . $style . ($eager ? ' fetchpriority="high" decoding="async"' : ' loading="lazy" decoding="async"') . '>';
         if ($label) $out .= '<span class="media-label">' . e($label) . '</span>';
     } else {
         $out .= art();

@@ -97,6 +97,7 @@ $bg = function () use (&$n) { return (++$n % 2) ? '' : ' alt'; };
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <?php head_seo($s, $title, $desc); ?>
+<?php preload_hero($s); ?>
 <link rel="icon" href="data:image/svg+xml,<?= rawurlencode('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="' . theme($s)['accent'] . '"/><text x="32" y="43" font-size="32" font-family="Georgia,serif" text-anchor="middle" fill="' . theme($s)['on_accent'] . '">' . e(mb_substr($name, 0, 1) === 'T' && stripos($name, 'The ') === 0 ? mb_substr($name, 4, 1) : mb_substr($name, 0, 1)) . '</text></svg>') ?>">
 <?php head_theme($s); head_analytics($s); ?>
 <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
