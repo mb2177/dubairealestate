@@ -29,13 +29,15 @@ if (!is_array($in)) reply(false, 400, 'body');
 
 $clean = function ($v, $max = 200) {
     if (!is_scalar($v)) return '';
-    return mb_substr(trim(preg_replace('/[\x00-\x1F\x7F]+/u', ' ', (string)$v)), 0, $max);
+    $v = str_replace(array("\u{2014}", "\u{2013}", "\u{2012}", "\u{2015}"), '-', (string)$v); // long dashes -> short hyphen
+    return mb_substr(trim(preg_replace('/[\x00-\x1F\x7F]+/u', ' ', $v)), 0, $max);
 };
 
 /* Bots fill the hidden field or send instantly: answer "ok" and drop. */
 if ($clean($in['website'] ?? '') !== '') reply(true);
+/* The page stamps the time it was opened: a missing, future, too-fast (< 3 s) or stale (> 1 day) stamp is a bot. */
 $started = (int)($in['started'] ?? 0);
-if ($started && time() - $started < 2) reply(true);
+if ($started <= 0 || time() - $started < 3 || time() - $started > 86400) reply(true);
 
 $name = $clean($in['name'] ?? '', 80);
 $code = preg_replace('/[^+\d]/', '', $clean($in['code'] ?? '', 6));
@@ -45,6 +47,10 @@ $email = $clean($in['email'] ?? '', 120);
 if (mb_strlen($name) < 2) reply(false, 422, 'name');
 if (strlen($digits) < 6 || strlen($digits) > 15) reply(false, 422, 'phone');
 if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) reply(false, 422, 'email');
+/* Link spam: any link in the name, or more than one in the comment, is dropped silently. */
+$commentRaw = $clean($in['comment'] ?? ($in['message'] ?? ''), 1000);
+$urlRe = '~(https?:|www\.|\w\.(?:ru|com|net|org|xyz|top|info|biz)\b)~iu';
+if (preg_match($urlRe, $name) || preg_match_all($urlRe, $commentRaw) > 1) reply(true);
 if (strpos($local, '+') === 0 || strpos($digits, '00') === 0) $phone = '+' . ltrim($digits, '0');
 else $phone = $code . ($code ? ltrim($digits, '0') : $digits);
 
@@ -63,6 +69,11 @@ $hits = is_file($ipKey) ? array_filter(explode(',', (string)file_get_contents($i
 if (count($hits) >= 5) reply(false, 429, 'rate');
 $hits[] = time();
 @file_put_contents($ipKey, implode(',', $hits), LOCK_EX);
+
+/* The same phone number twice within 10 minutes is a double click or a repeat: keep one. */
+$dupKey = $dir . '/dup-' . substr(hash('sha256', $digits . $domain), 0, 16);
+if (is_file($dupKey) && filemtime($dupKey) > time() - 600) reply(true);
+@touch($dupKey);
 
 $att = isset($in['attribution']) && is_array($in['attribution']) ? $in['attribution'] : array();
 $row = array(
@@ -127,11 +138,29 @@ $tg = is_file($tgFile) ? include $tgFile : array();
 $token = is_array($tg) ? trim((string)($tg['token'] ?? '')) : '';
 $chat = is_array($tg) ? trim((string)($tg['chat_id'] ?? '')) : '';
 if ($token !== '' && $chat !== '' && function_exists('curl_init')) {
-    $text = 'Новая заявка: ' . full_name($s) . "\n";
-    foreach ($row as $k => $v) if ($v !== '' && $k !== 'project') $text .= $k . ': ' . $v . "\n";
+    $h = function ($v) { return htmlspecialchars((string)$v, ENT_QUOTES | ENT_HTML5, 'UTF-8'); };
+    $line = function ($icon, $label, $v) use ($h) { return $v === '' ? '' : $icon . ' <b>' . $label . ':</b> ' . $h($v) . "\n"; };
+    $dubai = gmdate('d.m.Y H:i', time() + 4 * 3600);
+    $text = "🔔 <b>Новая заявка</b>\n"
+          . '🏢 <b>' . $h(full_name($s)) . "</b>\n"
+          . '🌐 ' . $h($domain) . "\n\n"
+          . $line('👤', 'Имя', $row['name'])
+          . $line('📞', 'Телефон', $row['phone'])
+          . $line('✉️', 'Email', $row['email'])
+          . $line('🏠', 'Тип жилья', $row['home_type'])
+          . $line('🎯', 'Интерес', $row['interest'])
+          . $line('💬', 'Комментарий', $row['message'])
+          . $line('📍', 'Форма', $row['form']);
+    $src = array();
+    foreach (array('utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content') as $k) if ($row[$k] !== '') $src[] = substr($k, 4) . ': ' . $row[$k];
+    if ($row['gclid'] !== '') $src[] = 'gclid';
+    if ($row['fbclid'] !== '') $src[] = 'fbclid';
+    if ($row['referrer'] !== '') $src[] = 'referrer: ' . $row['referrer'];
+    if ($src) $text .= "\n📊 <b>Источник</b>\n" . $h(implode("\n", $src)) . "\n";
+    $text .= "\n🕒 " . $dubai . ' (Дубай)';
     $ch = curl_init('https://api.telegram.org/bot' . $token . '/sendMessage');
     curl_setopt_array($ch, array(CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 6,
-        CURLOPT_POSTFIELDS => http_build_query(array('chat_id' => $chat, 'text' => mb_substr($text, 0, 4000), 'disable_web_page_preview' => 'true'))));
+        CURLOPT_POSTFIELDS => http_build_query(array('chat_id' => $chat, 'text' => mb_substr($text, 0, 4000), 'parse_mode' => 'HTML', 'disable_web_page_preview' => 'true'))));
     curl_exec($ch);
     if ((int)curl_getinfo($ch, CURLINFO_HTTP_CODE) === 200) $sent = true;
     curl_close($ch);
