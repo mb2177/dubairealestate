@@ -136,8 +136,10 @@ if ($hook && strpos($hook, 'https://') === 0 && function_exists('curl_init')) {
 $tgFile = __DIR__ . '/data/telegram.php';
 $tg = is_file($tgFile) ? include $tgFile : array();
 $token = is_array($tg) ? trim((string)($tg['token'] ?? '')) : '';
-$chat = is_array($tg) ? trim((string)($tg['chat_id'] ?? '')) : '';
-if ($token !== '' && $chat !== '' && function_exists('curl_init')) {
+/* chat_id may hold one id or several: '111, 222' or array('111', '222'). Every listed admin gets the lead. */
+$chatRaw = is_array($tg) ? ($tg['chat_ids'] ?? ($tg['chat_id'] ?? '')) : '';
+$chats = array_values(array_unique(array_filter(array_map('trim', is_array($chatRaw) ? $chatRaw : explode(',', (string)$chatRaw)), function ($c) { return preg_match('/^-?\d{5,15}$/', $c); })));
+if ($token !== '' && $chats && function_exists('curl_init')) {
     $h = function ($v) { return htmlspecialchars((string)$v, ENT_QUOTES | ENT_HTML5, 'UTF-8'); };
     $line = function ($icon, $label, $v) use ($h) { return $v === '' ? '' : $icon . ' <b>' . $label . ':</b> ' . $h($v) . "\n"; };
     $dubai = gmdate('d.m.Y H:i', time() + 4 * 3600);
@@ -158,12 +160,14 @@ if ($token !== '' && $chat !== '' && function_exists('curl_init')) {
     if ($row['referrer'] !== '') $src[] = 'referrer: ' . $row['referrer'];
     if ($src) $text .= "\n📊 <b>Источник</b>\n" . $h(implode("\n", $src)) . "\n";
     $text .= "\n🕒 " . $dubai . ' (Дубай)';
-    $ch = curl_init('https://api.telegram.org/bot' . $token . '/sendMessage');
-    curl_setopt_array($ch, array(CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 6,
-        CURLOPT_POSTFIELDS => http_build_query(array('chat_id' => $chat, 'text' => mb_substr($text, 0, 4000), 'parse_mode' => 'HTML', 'disable_web_page_preview' => 'true'))));
-    curl_exec($ch);
-    if ((int)curl_getinfo($ch, CURLINFO_HTTP_CODE) === 200) $sent = true;
-    curl_close($ch);
+    foreach ($chats as $chat) {
+        $ch = curl_init('https://api.telegram.org/bot' . $token . '/sendMessage');
+        curl_setopt_array($ch, array(CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 6,
+            CURLOPT_POSTFIELDS => http_build_query(array('chat_id' => $chat, 'text' => mb_substr($text, 0, 4000), 'parse_mode' => 'HTML', 'disable_web_page_preview' => 'true'))));
+        curl_exec($ch);
+        if ((int)curl_getinfo($ch, CURLINFO_HTTP_CODE) === 200) $sent = true;
+        curl_close($ch);
+    }
 }
 
 if (!$saved && !$sent) { error_log('lead lost: cannot write ' . $dir . ' and no mail/webhook/telegram'); reply(false, 500, 'storage'); }
