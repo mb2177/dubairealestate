@@ -109,6 +109,68 @@ function head_analytics($s) {
     echo '<script>window.SITE_ANALYTICS=' . json_encode(analytics_config($s), JSON_HEX_TAG | JSON_HEX_AMP) . ';</script>';
 }
 
+/* ---------- SEO / AEO / GEO helpers ---------- */
+
+/* Share image: img/og.jpg if the site has one, otherwise the hero photo. Returns [relative path, width, height] or null. */
+function seo_image($s) {
+    foreach (array('img/og.jpg', g($s, 'hero.image')) as $rel) {
+        if (!$rel) continue;
+        $f = __DIR__ . '/../' . $rel;
+        if (is_file($f) && ($sz = @getimagesize($f))) return array($rel, (int)$sz[0], (int)$sz[1], $sz['mime'] ?? '');
+    }
+    return null;
+}
+
+function seo_locale($s) {
+    $lang = g($s, 'lang', 'en');
+    $map = array('en' => 'en_US', 'ru' => 'ru_RU', 'ar' => 'ar_AE', 'de' => 'de_DE', 'zh' => 'zh_CN');
+    return $map[$lang] ?? $lang;
+}
+
+/* Title, description, canonical, Open Graph, Twitter card, theme colour, geo and hreflang tags. */
+function head_seo($s, $title, $desc, $path = '', $index = true, $alt = '') {
+    $url = base_url($s) . ltrim($path, '/');
+    $lang = g($s, 'lang', 'en');
+    $img = $index ? seo_image($s) : null;
+    $alt = $alt ?: g($s, 'hero.alt', full_name($s));
+    echo '<title>' . e($title) . "</title>\n";
+    echo '<meta name="description" content="' . e($desc) . "\">\n";
+    echo '<meta name="robots" content="' . ($index ? 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1' : 'noindex,follow') . "\">\n";
+    echo '<link rel="canonical" href="' . e($url) . "\">\n";
+    echo '<link rel="alternate" hreflang="' . e($lang) . '" href="' . e($url) . "\">\n";
+    echo '<link rel="alternate" hreflang="x-default" href="' . e($url) . "\">\n";
+    echo '<meta name="theme-color" content="' . e(theme($s)['accent']) . "\">\n";
+    echo '<meta name="author" content="' . e(g($s, 'company.name', full_name($s))) . "\">\n";
+    echo '<meta property="og:type" content="website">' . "\n";
+    echo '<meta property="og:site_name" content="' . e(full_name($s)) . "\">\n";
+    echo '<meta property="og:locale" content="' . e(seo_locale($s)) . "\">\n";
+    echo '<meta property="og:url" content="' . e($url) . "\">\n";
+    echo '<meta property="og:title" content="' . e($title) . "\">\n";
+    echo '<meta property="og:description" content="' . e($desc) . "\">\n";
+    echo '<meta name="twitter:card" content="' . ($img ? 'summary_large_image' : 'summary') . "\">\n";
+    echo '<meta name="twitter:title" content="' . e($title) . "\">\n";
+    echo '<meta name="twitter:description" content="' . e($desc) . "\">\n";
+    if ($img) {
+        $abs = base_url($s) . $img[0];
+        echo '<meta property="og:image" content="' . e($abs) . "\">\n";
+        echo '<meta property="og:image:secure_url" content="' . e($abs) . "\">\n";
+        if ($img[3]) echo '<meta property="og:image:type" content="' . e($img[3]) . "\">\n";
+        echo '<meta property="og:image:width" content="' . $img[1] . '"><meta property="og:image:height" content="' . $img[2] . "\">\n";
+        echo '<meta property="og:image:alt" content="' . e($alt) . "\">\n";
+        echo '<meta name="twitter:image" content="' . e($abs) . "\">\n";
+        echo '<meta name="twitter:image:alt" content="' . e($alt) . "\">\n";
+    }
+    $geo = g($s, 'project.geo');
+    if ($index && is_array($geo) && isset($geo['lat'], $geo['lng'])) {
+        echo '<meta name="geo.region" content="AE-DU"><meta name="geo.placename" content="' . e(g($s, 'project.location')) . "\">\n";
+        echo '<meta name="geo.position" content="' . (float)$geo['lat'] . ';' . (float)$geo['lng'] . '"><meta name="ICBM" content="' . (float)$geo['lat'] . ', ' . (float)$geo['lng'] . "\">\n";
+    }
+    if ($index) echo '<link rel="alternate" type="text/plain" href="' . e(base_url($s)) . 'llms.txt" title="Plain-text summary for AI assistants">' . "\n";
+}
+
+/* "2,121 sq ft" -> 2121 ; "3-Bedroom Townhouse" -> 3 */
+function seo_number($text, $re) { return preg_match($re, (string)$text, $m) ? (int)str_replace(',', '', $m[1]) : 0; }
+
 /* Image if the file exists, otherwise an original abstract drawing in the site's accent colour.
    Files named like img/photo-1000.webp get the other widths (photo-600.webp ...) offered to the browser automatically. */
 function media($path, $alt, $class = '', $eager = false, $label = '', $position = '', $sizes = '100vw') {

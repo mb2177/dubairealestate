@@ -8,8 +8,7 @@ $dev = g($s, 'project.developer', 'the developer');
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Privacy &amp; cookies | <?= e(full_name($s)) ?></title>
-<link rel="canonical" href="<?= e(base_url($s)) ?>privacy">
+<?php head_seo($s, 'Privacy & cookies | ' . full_name($s), 'How ' . full_name($s) . ' handles the details you send through the enquiry form, and which cookies and analytics it uses.', 'privacy'); ?>
 <?php head_theme($s); ?>
 </head>
 <body>

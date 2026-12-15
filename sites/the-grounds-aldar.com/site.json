@@ -9,7 +9,11 @@
     "developer": "Aldar",
     "partner": "Dubai Holding",
     "location": "Dubai Silicon Oasis",
-    "status": "Dubai Silicon Oasis · Launch by appointment"
+    "status": "Dubai Silicon Oasis · Launch by appointment",
+    "geo": {
+      "lat": 25.1219,
+      "lng": 55.379
+    }
   },
   "company": {
     "name": "",
@@ -32,7 +36,7 @@
   },
   "seo": {
     "title": "The Grounds by Aldar | Townhouses & Villas from AED 2.65M",
-    "description": "The Grounds by Aldar in Dubai Silicon Oasis: 3 and 4 bedroom townhouses and villas from AED 2.65M, 60/40 plan with 5% down. Register for floor plans and availability."
+    "description": "The Grounds by Aldar, Dubai Silicon Oasis: 3 and 4 bedroom townhouses and villas from AED 2.65M, 60/40 plan with 5% down. Register for floor plans."
   },
   "cta": "Get prices & floor plans",
   "images_illustrative": true,
@@ -367,6 +371,38 @@
     {
       "q": "Can international buyers purchase?",
       "a": "Yes. International buyers can enquire through the form and are guided through the purchase steps."
+    },
+    {
+      "q": "Who is the developer of The Grounds?",
+      "a": "Aldar, the Abu Dhabi-listed developer, in partnership with Dubai Holding. The same partnership launched Haven, Athlon and The Wilds in Dubai."
+    },
+    {
+      "q": "What types of homes are in The Grounds?",
+      "a": "Five types: 3-bedroom and 4-bedroom townhouses, 4-bedroom twin villas, and 3-bedroom and 4-bedroom standalone villas. Phase 1 has 1,081 homes in total."
+    },
+    {
+      "q": "How big are the homes at The Grounds?",
+      "a": "Built-up areas average 2,121 sq ft (3-bedroom townhouse), 2,642 sq ft (4-bedroom townhouse), 3,232 sq ft (twin villa), 3,039 sq ft (3-bedroom standalone villa) and 3,553 sq ft (4-bedroom standalone villa)."
+    },
+    {
+      "q": "What amenities are planned at The Grounds?",
+      "a": "About 18 km of walking trails and 12 km of cycle tracks, two clubhouses, parks and gardens, sports courts, nature play, two schools, a hospital of about 10,000 sq m and more than 60 shops, cafés and restaurants. Facilities are planned and open in stages."
+    },
+    {
+      "q": "Is there a metro near The Grounds?",
+      "a": "The Dubai Metro Blue Line is listed as due in 2029. The community is next to Dubai Silicon Oasis and Academic City with access to the E311 and E66 roads."
+    },
+    {
+      "q": "Can I get a UAE Golden Visa with a home at The Grounds?",
+      "a": "Property worth AED 2 million or more can qualify for a UAE Golden Visa, subject to government conditions. Homes here start from AED 2.65 million, above that threshold, but eligibility is confirmed by the authorities, not by this website."
+    },
+    {
+      "q": "Is my money protected when buying off-plan in Dubai?",
+      "a": "In Dubai, off-plan payments are paid into a regulated escrow account held for the project, not to the developer directly, which protects buyers while construction is under way."
+    },
+    {
+      "q": "How do I register interest in The Grounds?",
+      "a": "Fill in the short form on this page with your name, number and the home type you like. You receive the latest price, layout and timing for that type, with no obligation."
     }
   ],
   "final": {

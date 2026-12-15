@@ -34,12 +34,56 @@ $nav['amenities'] = 'Amenities';
 if ($location) $nav['location'] = 'Location';
 if ($faq) $nav['faq'] = 'FAQ';
 
+$modified = gmdate('Y-m-d', @filemtime(__DIR__ . '/site.json') ?: time());
+$seoImg = seo_image($s);
+$imgUrl = $seoImg ? $url . $seoImg[0] : '';
+$geo = g($s, 'project.geo');
+$devName = g($s, 'project.developer');
+$aboutText = trim(implode(' ', array_map('strval', (array)g($about, 'text', array()))));
+
+$project = array('@type' => 'Residence', '@id' => $url . '#project', 'name' => $full, 'url' => $url,
+    'description' => $aboutText ?: $desc,
+    'address' => array('@type' => 'PostalAddress', 'addressLocality' => $loc, 'addressRegion' => 'Dubai', 'addressCountry' => 'AE'),
+    'containedInPlace' => array('@type' => 'Place', 'name' => $loc));
+if (is_array($geo) && isset($geo['lat'], $geo['lng'])) $project['containedInPlace']['geo'] = array('@type' => 'GeoCoordinates', 'latitude' => (float)$geo['lat'], 'longitude' => (float)$geo['lng']);
+if ($imgUrl) $project['image'] = $imgUrl;
+$feat = array();
+foreach ($amen as $a) if (g($a, 'name')) $feat[] = array('@type' => 'LocationFeatureSpecification', 'name' => g($a, 'name'), 'value' => true);
+if ($feat) $project['amenityFeature'] = $feat;
+$props = array();
+foreach ($facts as $f) if (g($f, 'label') && g($f, 'value')) $props[] = array('@type' => 'PropertyValue', 'name' => g($f, 'label'), 'value' => g($f, 'value'));
+if ($props) $project['additionalProperty'] = $props;
+
 $ld = array('@context' => 'https://schema.org', '@graph' => array(
-    array('@type' => 'WebPage', '@id' => $url . '#page', 'url' => $url, 'name' => $title, 'description' => $desc, 'inLanguage' => g($s, 'lang', 'en'), 'about' => array('@id' => $url . '#project')),
-    array('@type' => 'Residence', '@id' => $url . '#project', 'name' => $full, 'address' => array('@type' => 'PostalAddress', 'addressLocality' => $loc, 'addressCountry' => 'AE')),
+    array('@type' => 'WebSite', '@id' => $url . '#website', 'url' => $url, 'name' => $full, 'inLanguage' => g($s, 'lang', 'en')),
+    array('@type' => 'WebPage', '@id' => $url . '#page', 'url' => $url, 'name' => $title, 'description' => $desc, 'inLanguage' => g($s, 'lang', 'en'),
+        'isPartOf' => array('@id' => $url . '#website'), 'about' => array('@id' => $url . '#project'),
+        'breadcrumb' => array('@id' => $url . '#breadcrumb'), 'dateModified' => $modified,
+        'speakable' => array('@type' => 'SpeakableSpecification', 'cssSelector' => array('h1', '.hero p', '#faq details')),
+        'potentialAction' => array('@type' => 'ReadAction', 'target' => array($url))),
+    array('@type' => 'BreadcrumbList', '@id' => $url . '#breadcrumb', 'itemListElement' => array(
+        array('@type' => 'ListItem', 'position' => 1, 'name' => $full, 'item' => $url))),
+    $project,
 ));
+if ($imgUrl) $ld['@graph'][1]['primaryImageOfPage'] = array('@type' => 'ImageObject', 'url' => $imgUrl, 'width' => $seoImg[1], 'height' => $seoImg[2]);
+if ($devName) {
+    $ld['@graph'][] = array('@type' => 'Organization', '@id' => $url . '#developer', 'name' => $devName, 'description' => trim(implode(' ', array_map('strval', (array)g($developer, 'text', array())))) ?: $devName . ' is the developer of ' . $full . '.');
+    $ld['@graph'][1]['mentions'] = array(array('@id' => $url . '#developer'));
+}
+if ($homes) {
+    $items = array(); $pos = 0;
+    foreach ($homes as $h) {
+        if (!g($h, 'name')) continue;
+        $it = array('@type' => 'SingleFamilyResidence', 'name' => g($h, 'name'));
+        if ($b = seo_number(g($h, 'name'), '/(\d+)-Bedroom/i')) $it['numberOfBedrooms'] = $b;
+        if ($a = seo_number(g($h, 'size'), '/([\d,]+)\s*sq\s*ft/i')) $it['floorSize'] = array('@type' => 'QuantitativeValue', 'value' => $a, 'unitCode' => 'FTK', 'unitText' => 'sq ft');
+        if (g($h, 'price')) $it['description'] = g($h, 'price') . ($a ? ', built-up area ' . g($h, 'size') : '');
+        $items[] = array('@type' => 'ListItem', 'position' => ++$pos, 'item' => $it);
+    }
+    if ($items) $ld['@graph'][] = array('@type' => 'ItemList', '@id' => $url . '#homes', 'name' => 'Home types at ' . $full, 'itemListElement' => $items);
+}
 if ($faq) {
-    $ld['@graph'][] = array('@type' => 'FAQPage', 'mainEntity' => array_map(function ($f) {
+    $ld['@graph'][] = array('@type' => 'FAQPage', '@id' => $url . '#faq', 'inLanguage' => g($s, 'lang', 'en'), 'mainEntity' => array_map(function ($f) {
         return array('@type' => 'Question', 'name' => g($f, 'q'), 'acceptedAnswer' => array('@type' => 'Answer', 'text' => g($f, 'a')));
     }, $faq));
 }
@@ -52,15 +96,7 @@ $bg = function () use (&$n) { return (++$n % 2) ? '' : ' alt'; };
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title><?= e($title) ?></title>
-<meta name="description" content="<?= e($desc) ?>">
-<meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="canonical" href="<?= e($url) ?>">
-<meta property="og:type" content="website">
-<meta property="og:url" content="<?= e($url) ?>">
-<meta property="og:title" content="<?= e($title) ?>">
-<meta property="og:description" content="<?= e($desc) ?>">
-<?php if ($og && is_file(__DIR__ . '/' . $og)): ?><meta property="og:image" content="<?= e($url . $og) ?>"><meta name="twitter:card" content="summary_large_image"><?php endif; ?>
+<?php head_seo($s, $title, $desc); ?>
 <link rel="icon" href="data:image/svg+xml,<?= rawurlencode('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="' . theme($s)['accent'] . '"/><text x="32" y="43" font-size="32" font-family="Georgia,serif" text-anchor="middle" fill="' . theme($s)['on_accent'] . '">' . e(mb_substr($name, 0, 1) === 'T' && stripos($name, 'The ') === 0 ? mb_substr($name, 4, 1) : mb_substr($name, 0, 1)) . '</text></svg>') ?>">
 <?php head_theme($s); head_analytics($s); ?>
 <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>

@@ -9,7 +9,11 @@
     "developer": "Binghatti",
     "partner": "",
     "location": "Palm Jumeirah, Dubai",
-    "status": "Palm Jumeirah · Coming soon"
+    "status": "Palm Jumeirah · Coming soon",
+    "geo": {
+      "lat": 25.1124,
+      "lng": 55.139
+    }
   },
   "company": {
     "name": "",
@@ -31,8 +35,8 @@
     "consent_banner": true
   },
   "seo": {
-    "title": "Palm 01 by Binghatti, Palm Jumeirah | Register for Prices & Floor Plans",
-    "description": "Palm 01 by Binghatti on Palm Jumeirah, Dubai. Register to receive prices, floor plans and the payment plan as soon as they are released."
+    "title": "Palm 01 by Binghatti, Palm Jumeirah | Prices & Floor Plans",
+    "description": "Palm 01 by Binghatti on Palm Jumeirah, Dubai: 10 residential floors with retail, off-plan. Register for prices, floor plans and the payment plan at launch."
   },
   "cta": "Get prices & floor plans",
   "images_illustrative": true,
@@ -180,27 +184,59 @@
   "faq": [
     {
       "q": "What is Palm 01 by Binghatti?",
-      "a": "A residential and retail project by Binghatti on Palm Jumeirah, Dubai."
+      "a": "Palm 01 is a residential and retail project by Binghatti on Palm Jumeirah, Dubai. It is sold off-plan and is coming soon."
     },
     {
-      "q": "What is the starting price?",
+      "q": "Where is Palm 01 located?",
+      "a": "On Palm Jumeirah, Dubai's best-known island address, a short drive from Dubai Marina, with beaches, hotels and waterfront dining nearby."
+    },
+    {
+      "q": "Who is the developer of Palm 01?",
+      "a": "Binghatti, a Dubai-based property developer with residential projects across the city."
+    },
+    {
+      "q": "How many floors does Palm 01 have?",
+      "a": "Ten residential floors, as stated in Binghatti's June 2025 offering circular. Final details are confirmed at launch."
+    },
+    {
+      "q": "What is the starting price of Palm 01?",
       "a": "Prices have not been released yet. Register and receive the price list as soon as it is out."
     },
     {
       "q": "Are floor plans available?",
-      "a": "Floor plans are released at launch. Register to receive them."
+      "a": "Floor plans are released at launch. Register to receive them as soon as they are published."
     },
     {
       "q": "What is the payment plan?",
-      "a": "The payment plan is announced at launch."
+      "a": "The payment plan is announced at launch. Register to receive it with the prices."
     },
     {
       "q": "When is handover?",
-      "a": "The handover date is confirmed in the sale and purchase agreement. Register and we share the developer’s current schedule."
+      "a": "The handover date is confirmed in the sale and purchase agreement. Register and we share the developer's current schedule."
     },
     {
-      "q": "Can international buyers purchase?",
+      "q": "Is Palm 01 ready to move into?",
+      "a": "No. Palm 01 is off-plan and coming soon: homes are bought before completion and handed over on the date in the sale and purchase agreement."
+    },
+    {
+      "q": "Can international buyers purchase on Palm Jumeirah?",
       "a": "Yes. Palm Jumeirah is a freehold area open to international buyers."
+    },
+    {
+      "q": "Is my money protected when buying off-plan in Dubai?",
+      "a": "In Dubai, off-plan payments are paid into a regulated escrow account held for the project, not to the developer directly, which protects buyers while construction is under way."
+    },
+    {
+      "q": "Can I get a UAE Golden Visa with a home in Palm 01?",
+      "a": "Property worth AED 2 million or more can qualify for a UAE Golden Visa, subject to government conditions. Prices are not released yet, so eligibility of a specific home cannot be confirmed."
+    },
+    {
+      "q": "What costs come on top of the price?",
+      "a": "Plan for the 4% Dubai Land Department fee plus registration and admin fees, and yearly service charges. Dubai has no annual property tax."
+    },
+    {
+      "q": "How do I register interest in Palm 01?",
+      "a": "Fill in the short form on this page with your name and number. Prices, floor plans and the launch date are sent as they are released, with no obligation."
     }
   ],
   "final": {
